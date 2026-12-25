@@ -1,4 +1,4 @@
-```php
+
 <?php
 
 session_start();
@@ -60,8 +60,31 @@ $ouvrages = $stmt->fetchAll();
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100 min-h-screen flex items-center justify-center m-5">
+<body class="bg-gray-100 min-h-screen flex gap-5 p-5">
+    <!-- Sidebar -->
+    <aside class="bg-white w-64 p-5 rounded-lg shadow-md">
 
+        <h2 class="text-xl font-bold text-green-600 mb-6">
+            Médiathèque Connect
+        </h2>
+
+        <nav class="flex flex-col gap-4">
+
+            <a href="index.php" class="p-3 rounded hover:bg-gray-100">
+                Accueil
+            </a>
+
+            <a href="ouvrages.php" class="p-3 rounded hover:bg-gray-100">
+                Catalogue des ouvrages
+            </a>
+
+            <a href="ajouter_ouvrage.php" class="p-3 bg-green-600 text-white rounded hover:bg-green-700">
+                + Ajouter un ouvrage
+            </a>
+
+        </nav>
+
+    </aside>
     <div class="bg-white p-8 rounded-lg shadow-md text-center w-full max-w-5xl">
 
         <h1 class="text-2xl font-bold text-green-600 mb-3">
@@ -76,7 +99,7 @@ $ouvrages = $stmt->fetchAll();
             <input type="text" name="recherche" placeholder="Rechercher par titre ou auteur..."
                 value="<?= htmlspecialchars($recherche) ?>" class="border border-gray-300 rounded p-2 flex-1">
 
-            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+            <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-600">
                 Rechercher
             </button>
 
@@ -150,4 +173,3 @@ $ouvrages = $stmt->fetchAll();
 </body>
 
 </html>
-```

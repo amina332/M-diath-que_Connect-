@@ -1,7 +1,7 @@
 
 <?php
 
-require_once "config/database.php";
+require_once "db.php";
 
 // Récupérer les ouvrages depuis la base de données
 $sql = "SELECT * FROM ouvrages";
