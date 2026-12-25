@@ -1,4 +1,4 @@
-```php
+
 <?php
 
 session_start();
@@ -16,21 +16,21 @@ require_once 'db.php';
 // Récupérer le texte saisi dans la recherche
 $recherche = "";
 
-if (isset($_GET['recherche'])) {
+if (isset($_GET['recherche'])) {    //isset pour verifier si il exist    get pour demander l info
     $recherche = trim($_GET['recherche']);
 }
 
 // Vérifier si une recherche a été effectuée
-if ($recherche != "") {
+if ($recherche != "") {     //si la recherche n est pas vide  execute le code suivant
 
     $sql = "SELECT * FROM ouvrages
-            WHERE titre LIKE :titre
-            OR auteur LIKE :auteur";
+            WHERE titre LIKE :titre    
+            OR auteur LIKE :auteur";     //likerecherche un texte dans une colone
 
-    $stmt = $pdo->prepare($sql);
-
+    $stmt = $pdo->prepare($sql);    //pdo sert a connecter php a bd
+//executer la recherche
     $stmt->execute([
-        ':titre' => '%' . $recherche . '%',
+        ':titre' => '%' . $recherche . '%',    // % meme si il est vide  - PHP% : le texte commence par PHP.- %PHP : le texte se termine par PHP.- %PHP% : le texte contient PHP n'importe où.
         ':auteur' => '%' . $recherche . '%'
     ]);
 
@@ -42,7 +42,7 @@ if ($recherche != "") {
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
 }
-
+//recuperer la resultat (les ouvrages)
 $ouvrages = $stmt->fetchAll();
 
 ?>
@@ -75,17 +75,17 @@ $ouvrages = $stmt->fetchAll();
 
                 <a href="index.php"
                     class="block px-6 py-3 bg-[#34414D] text-cyan-400 border-l-4 border-cyan-400">
-                    <span class="mr-3">⌂</span> Accueil
+                    <span class="mr-3"></span> Accueil
                 </a>
 
                 <a href="ouvrages.php"
                     class="block px-6 py-3 hover:bg-gray-700 hover:text-white">
-                    <span class="mr-3">▣</span> Catalogue
+                    <span class="mr-3"></span> Catalogue
                 </a>
 
                 <a href="ajouter_ouvrage.php"
                     class="block px-6 py-3 hover:bg-gray-700 hover:text-white">
-                    <span class="mr-3">＋</span> Ajouter un ouvrage
+                    <span class="mr-3"></span> Ajouter un ouvrage
                 </a>
 
             </nav>
@@ -104,7 +104,7 @@ $ouvrages = $stmt->fetchAll();
             <!-- Barre supérieure -->
             <header class="bg-white h-16 flex items-center justify-between px-8 border-b">
 
-                <span class="text-gray-400 text-xl">☰</span>
+                
 
                 <div class="text-sm text-gray-600">
                     <span class="font-semibold">
@@ -136,7 +136,7 @@ $ouvrages = $stmt->fetchAll();
 
                         <a href="ajouter_ouvrage.php"
                             class="bg-[#24B6CF] text-white px-4 py-2 rounded text-sm hover:bg-[#159DB5]">
-                            + Ajouter un ouvrage
+                             Ajouter un ouvrage
                         </a>
 
                     </div>
@@ -234,4 +234,3 @@ $ouvrages = $stmt->fetchAll();
 
 </body>
 </html>
-```

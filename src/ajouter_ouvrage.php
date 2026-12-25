@@ -3,7 +3,7 @@
 session_start();
 
 // Vérifier si l'utilisateur est connecté
-if (!isset($_SESSION['email'])) {
+if (!isset($_SESSION['email'])) {    //isset comme existe
     header('Location: login.php');
     exit;
 }
@@ -23,14 +23,14 @@ if (isset($_POST['ajouter'])) {
     $annee = $_POST['annee_publication'];
     $exemplaires = $_POST['nombre_exemplaires'];
 
-    if (
-        !empty($titre) &&
+    if (                               //verification du champs
+        !empty($titre) &&                  //titre n est pas vide
         !empty($auteur) &&
         !empty($isbn) &&
         $annee !== "" &&
         $exemplaires !== ""
     ) {
-
+//enregistrer le livre dans bd
         $sql = "INSERT INTO ouvrages
                 (titre, auteur, isbn, annee_publication, nombre_exemplaires)
                 VALUES (:titre, :auteur, :isbn, :annee, :exemplaires)";
@@ -81,23 +81,23 @@ if (isset($_POST['ajouter'])) {
             <nav class="flex-1 py-5">
 
                 <a href="index.php" class="block px-6 py-3 hover:bg-gray-700 hover:text-white">
-                    <span class="mr-3">⌂</span> Accueil
+                    <span class="mr-3"></span> Accueil
                 </a>
 
                 <a href="ouvrages.php" class="block px-6 py-3 hover:bg-gray-700 hover:text-white">
-                    <span class="mr-3">▣</span> Catalogue
+                    <span class="mr-3"></span> Catalogue
                 </a>
 
                 <a href="ajouter_ouvrage.php"
                     class="block px-6 py-3 bg-[#34414D] text-cyan-400 border-l-4 border-cyan-400">
-                    <span class="mr-3">＋</span> Ajouter un ouvrage
+                    <span class="mr-3"></span> Ajouter un ouvrage
                 </a>
 
             </nav>
 
             <div class="p-5 border-t border-gray-700">
                 <a href="logout.php" class="text-sm hover:text-white">
-                     Se déconnecter
+                    Se déconnecter
                 </a>
             </div>
 
@@ -198,7 +198,7 @@ if (isset($_POST['ajouter'])) {
 
                             </div>
 
-                           
+
 
                         </div>
 
