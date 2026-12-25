@@ -1,4 +1,4 @@
-
+```php
 <?php
 
 session_start();
@@ -20,10 +20,9 @@ if (isset($_GET['recherche'])) {
     $recherche = trim($_GET['recherche']);
 }
 
-// Vérifier si l'utilisateur a effectué une recherche
+// Vérifier si une recherche a été effectuée
 if ($recherche != "") {
 
-    // Rechercher par titre ou par auteur
     $sql = "SELECT * FROM ouvrages
             WHERE titre LIKE :titre
             OR auteur LIKE :auteur";
@@ -41,11 +40,9 @@ if ($recherche != "") {
     $sql = "SELECT * FROM ouvrages LIMIT 5";
 
     $stmt = $pdo->prepare($sql);
-
     $stmt->execute();
 }
 
-// Récupérer les résultats
 $ouvrages = $stmt->fetchAll();
 
 ?>
@@ -55,121 +52,186 @@ $ouvrages = $stmt->fetchAll();
 
 <head>
     <meta charset="UTF-8">
-    <title>Accueil - Espace Membre</title>
-
+    <title>Accueil - Médiathèque Connect</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100 min-h-screen flex gap-5 p-5">
-    <!-- Sidebar -->
-    <aside class="bg-white w-64 p-5 rounded-lg shadow-md">
+<body class="bg-gray-100 min-h-screen">
 
-        <h2 class="text-xl font-bold text-green-600 mb-6">
-            Médiathèque Connect
-        </h2>
+    <div class="flex min-h-screen">
 
-        <nav class="flex flex-col gap-4">
+        <!-- Sidebar -->
+        <aside class="w-56 bg-[#252D36] text-gray-300 flex flex-col">
 
-            <a href="index.php" class="p-3 rounded hover:bg-gray-100">
-                Accueil
-            </a>
+            <div class="p-6 border-b border-gray-700">
+                <h2 class="text-white text-xl font-bold">
+                    <span class="text-cyan-400">M</span>
+                    Médiathèque
+                </h2>
+                <p class="text-xs text-gray-400 mt-1">CONNECT</p>
+            </div>
 
-            <a href="ouvrages.php" class="p-3 rounded hover:bg-gray-100">
-                Catalogue des ouvrages
-            </a>
+            <nav class="flex-1 py-5">
 
-            <a href="ajouter_ouvrage.php" class="p-3 bg-green-600 text-white rounded hover:bg-green-700">
-                + Ajouter un ouvrage
-            </a>
+                <a href="index.php"
+                    class="block px-6 py-3 bg-[#34414D] text-cyan-400 border-l-4 border-cyan-400">
+                    <span class="mr-3">⌂</span> Accueil
+                </a>
 
-        </nav>
+                <a href="ouvrages.php"
+                    class="block px-6 py-3 hover:bg-gray-700 hover:text-white">
+                    <span class="mr-3">▣</span> Catalogue
+                </a>
 
-    </aside>
-    <div class="bg-white p-8 rounded-lg shadow-md text-center w-full max-w-5xl">
+                <a href="ajouter_ouvrage.php"
+                    class="block px-6 py-3 hover:bg-gray-700 hover:text-white">
+                    <span class="mr-3">＋</span> Ajouter un ouvrage
+                </a>
 
-        <h1 class="text-2xl font-bold text-green-600 mb-3">
-            Bienvenue, <?= htmlspecialchars($email) ?> !
-        </h1>
+            </nav>
 
-        <h2 class="text-xl font-bold mb-4">Catalogue des ouvrages</h2>
+            <div class="p-5 border-t border-gray-700">
+                <a href="logout.php" class="text-sm hover:text-white">
+                     Se déconnecter
+                </a>
+            </div>
 
-        <!-- Formulaire de recherche -->
-        <form method="GET" action="" class="mb-5 flex gap-2">
+        </aside>
 
-            <input type="text" name="recherche" placeholder="Rechercher par titre ou auteur..."
-                value="<?= htmlspecialchars($recherche) ?>" class="border border-gray-300 rounded p-2 flex-1">
+        <!-- Contenu principal -->
+        <div class="flex-1 flex flex-col">
 
-            <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-600">
-                Rechercher
-            </button>
+            <!-- Barre supérieure -->
+            <header class="bg-white h-16 flex items-center justify-between px-8 border-b">
 
-        </form>
+                <span class="text-gray-400 text-xl">☰</span>
 
-        <!-- Tableau des ouvrages -->
-        <table class="w-full border-collapse border border-gray-300">
+                <div class="text-sm text-gray-600">
+                    <span class="font-semibold">
+                        <?= htmlspecialchars($email) ?>
+                    </span>
+                    <span class="ml-2">⌄</span>
+                </div>
 
-            <thead>
-                <tr class="bg-gray-200">
-                    <th class="border p-2">Titre</th>
-                    <th class="border p-2">Auteur</th>
-                    <th class="border p-2">ISBN</th>
-                    <th class="border p-2">Année</th>
-                    <th class="border p-2">Exemplaires</th>
-                </tr>
-            </thead>
+            </header>
 
-            <tbody>
+            <!-- Zone de contenu -->
+            <main class="p-8">
 
-                <?php if (count($ouvrages) > 0): ?>
+                <h1 class="text-2xl font-semibold text-gray-800 mb-2">
+                    Bienvenue dans votre espace
+                </h1>
 
-                    <?php foreach ($ouvrages as $ouvrage): ?>
+                <p class="text-gray-500 mb-8">
+                    Gérez et consultez les ouvrages de votre médiathèque.
+                </p>
 
-                        <tr>
-                            <td class="border p-2">
-                                <?= htmlspecialchars($ouvrage['titre']) ?>
-                            </td>
+                <div class="bg-white rounded-lg shadow-sm p-8">
 
-                            <td class="border p-2">
-                                <?= htmlspecialchars($ouvrage['auteur']) ?>
-                            </td>
+                    <div class="flex justify-between items-center border-b pb-5 mb-6">
 
-                            <td class="border p-2">
-                                <?= htmlspecialchars($ouvrage['isbn']) ?>
-                            </td>
+                        <h2 class="text-xl font-semibold text-gray-700">
+                            Catalogue des ouvrages
+                        </h2>
 
-                            <td class="border p-2">
-                                <?= htmlspecialchars($ouvrage['annee_publication']) ?>
-                            </td>
+                        <a href="ajouter_ouvrage.php"
+                            class="bg-[#24B6CF] text-white px-4 py-2 rounded text-sm hover:bg-[#159DB5]">
+                            + Ajouter un ouvrage
+                        </a>
 
-                            <td class="border p-2">
-                                <?= htmlspecialchars($ouvrage['nombre_exemplaires']) ?>
-                            </td>
-                        </tr>
+                    </div>
 
-                    <?php endforeach; ?>
+                    <!-- Formulaire de recherche -->
+                    <form method="GET" action="" class="flex gap-3 mb-6">
 
-                <?php else: ?>
+                        <input
+                            type="text"
+                            name="recherche"
+                            placeholder="Rechercher par titre ou auteur..."
+                            value="<?= htmlspecialchars($recherche) ?>"
+                            class="flex-1 border border-gray-300 rounded p-3 text-sm focus:outline-none focus:border-cyan-500"
+                        >
 
-                    <tr>
-                        <td colspan="5" class="border p-2 text-center">
-                            Aucun ouvrage trouvé.
-                        </td>
-                    </tr>
+                        <button type="submit"
+                            class="bg-[#24B6CF] text-white px-6 py-3 rounded text-sm hover:bg-[#159DB5]">
+                            Rechercher
+                        </button>
 
-                <?php endif; ?>
+                    </form>
 
-            </tbody>
+                    <!-- Tableau des ouvrages -->
+                    <div class="overflow-x-auto">
 
-        </table>
+                        <table class="w-full text-sm text-left">
 
-        <!-- Lien pour se déconnecter -->
-        <a href="logout.php"
-            class="inline-block bg-red-600 text-white px-5 py-2 rounded hover:bg-red-700 font-medium mt-5">
-            Se déconnecter
-        </a>
+                            <thead class="bg-[#252D36] text-white">
+
+                                <tr>
+                                    <th class="p-4">Titre</th>
+                                    <th class="p-4">Auteur</th>
+                                    <th class="p-4">ISBN</th>
+                                    <th class="p-4">Année</th>
+                                    <th class="p-4">Exemplaires</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <?php if (count($ouvrages) > 0): ?>
+
+                                    <?php foreach ($ouvrages as $ouvrage): ?>
+
+                                        <tr class="border-b hover:bg-gray-50">
+
+                                            <td class="p-4">
+                                                <?= htmlspecialchars($ouvrage['titre']) ?>
+                                            </td>
+
+                                            <td class="p-4">
+                                                <?= htmlspecialchars($ouvrage['auteur']) ?>
+                                            </td>
+
+                                            <td class="p-4">
+                                                <?= htmlspecialchars($ouvrage['isbn']) ?>
+                                            </td>
+
+                                            <td class="p-4">
+                                                <?= htmlspecialchars($ouvrage['annee_publication']) ?>
+                                            </td>
+
+                                            <td class="p-4">
+                                                <?= htmlspecialchars($ouvrage['nombre_exemplaires']) ?>
+                                            </td>
+
+                                        </tr>
+
+                                    <?php endforeach; ?>
+
+                                <?php else: ?>
+
+                                    <tr>
+                                        <td colspan="5" class="p-6 text-center text-gray-500">
+                                            Aucun ouvrage trouvé.
+                                        </td>
+                                    </tr>
+
+                                <?php endif; ?>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
 
     </div>
 
 </body>
-
 </html>
+```
